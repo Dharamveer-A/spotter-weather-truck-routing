@@ -37,8 +37,13 @@ def _simplify_polyline(coords: list[tuple[float, float]], max_points: int = 700)
 
 
 class HealthView(APIView):
+    authentication_classes = []
+
     def get(self, request: Request) -> Response:
         return Response({'status': 'ok', 'service': 'weather-aware-truck-routing'})
+
+    def post(self, request: Request) -> Response:
+        return self.get(request)
 
 
 class EvaluateWeatherRoutesView(APIView):
